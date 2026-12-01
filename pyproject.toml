@@ -1,0 +1,21 @@
+[project]
+name = "contractsentinel"
+version = "0.1.0"
+description = "Multi-agent AI copilot that reviews contracts, flags risky clauses and answers questions with citations."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# E501: the formatter wraps code; long CUAD description strings are kept verbatim.
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Query"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,18 @@
+[theme]
+base = "dark"
+primaryColor = "#818CF8"
+backgroundColor = "#0A0F1E"
+secondaryBackgroundColor = "#111833"
+textColor = "#E6E9F2"
+borderColor = "#232B4A"
+baseRadius = "0.75rem"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+headingFontWeights = [700, 650]
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
