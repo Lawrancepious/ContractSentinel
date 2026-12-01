@@ -1,14 +1,37 @@
-# ContractSentinel
+<div align="center">
+
+<img src="docs/assets/banner.svg" alt="ContractSentinel: AI contract review with cited answers" width="100%">
+
+<p>
+  <a href="https://github.com/Lawrancepious/ContractSentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Lawrancepious/ContractSentinel/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
+  <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-agents-1C3C3C?logo=langchain&logoColor=white">
+  <img alt="Gemini" src="https://img.shields.io/badge/Gemini-Flash%20%2F%20Flash--Lite-8E75B2?logo=googlegemini&logoColor=white">
+  <img alt="Qdrant" src="https://img.shields.io/badge/Qdrant-hybrid%20search-DC244C">
+  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-50%20passing-34D399">
+</p>
 
 **A multi-agent AI copilot that reviews contracts, flags risky clauses and answers questions, citing the exact source text.**
 
-Built with LangGraph, Google Gemini and Qdrant, and evaluated on the expert-labelled [CUAD](https://www.atticusprojectai.org/cuad) dataset. Later phases add Kafka events, Airflow batch jobs, OPA policy-as-code and Kubernetes + Terraform deployment, all on free tiers.
+[Demo](#demo) · [Architecture](#architecture) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [Run it](#getting-started) · [Roadmap](#roadmap)
 
-[Screenshots](#screenshots) · [Architecture](#architecture) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [Run it](#getting-started) · [Roadmap](#roadmap)
+</div>
+
+Built with LangGraph, Google Gemini and Qdrant, and evaluated on the expert-labelled [CUAD](https://www.atticusprojectai.org/cuad) dataset. Later phases add Kafka events, Airflow batch jobs, OPA policy-as-code and Kubernetes + Terraform deployment, all on free tiers.
 
 > **Status:** Phases 1 and 2 are done: extraction pipeline, risk scoring, hybrid-search RAG copilot, FastAPI and the Streamlit app. Live demo link coming once it's deployed.
 
-![ContractSentinel](docs/screenshots/welcome.png)
+---
+
+## Demo
+
+<div align="center">
+  <img src="docs/demo/demo.gif" alt="Analyzing a contract: live pipeline progress, risk gauge, clause coverage, then the copilot answering with a highlighted citation" width="100%">
+  <br>
+  <sub>Real recording, not a mock-up: a CUAD contract goes through the live pipeline (≈10 s on Flash-Lite), then the copilot answers <i>"Does the contract renew automatically?"</i> and highlights the clause it relied on.</sub>
+</div>
 
 ---
 
@@ -25,17 +48,29 @@ Legal and procurement teams read long contracts line by line to find risky terms
 
 ## Screenshots
 
-| Risk review | Copilot with verified citations |
+| Welcome | Risk review |
 |---|---|
-| ![Risk flags](docs/screenshots/risks.png) | ![Copilot](docs/screenshots/copilot.png) |
-| **Clause coverage (41 CUAD types)** | **Highlighted contract text** |
-| ![Clauses](docs/screenshots/clauses.png) | ![Contract](docs/screenshots/contract.png) |
+| ![Welcome](docs/screenshots/welcome.png) | ![Risk flags](docs/screenshots/risks.png) |
+| **Clause coverage (41 CUAD types)** | **Copilot with verified citations** |
+| ![Clauses](docs/screenshots/clauses.png) | ![Copilot](docs/screenshots/copilot.png) |
+
+<details>
+<summary>More: highlighted contract text</summary>
+
+![Contract](docs/screenshots/contract.png)
+
+</details>
 
 The UI is a custom-themed Streamlit app. It has an animated risk gauge, a live pipeline stepper driven by LangGraph events, staggered card animations and a clause-coverage grid. Motion is disabled for users who prefer reduced motion.
 
 ---
 
 ## Architecture
+
+<img src="docs/assets/architecture.svg" alt="Architecture: review pipeline (upload, classify, extract, score risk, store), copilot (question, hybrid search, answer, citation check, cited answer) and the LLM router with Flash-Lite / Flash fallback" width="100%">
+
+<details>
+<summary>Detailed component diagram (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -56,6 +91,8 @@ flowchart LR
     LLM --> GM[Gemini Flash / Flash-Lite]
     S --> DB[(MongoDB Atlas<br/>or SQLite)]
 ```
+
+</details>
 
 The Streamlit app and the FastAPI gateway share one service layer ([core/service.py](core/service.py)), so both run exactly the same pipeline.
 
@@ -164,6 +201,7 @@ CUAD's clause questions become copilot questions. *Positive* questions ask about
 │   ├── theme.py            # design system: CSS + animated components
 │   └── render.py           # safe HTML highlighting helpers
 ├── eval/                   # CUAD loader, metrics, extraction + copilot evals
+├── docs/                   # animated SVG banner + architecture, demo GIF, screenshots
 ├── samples/                # 3 CUAD contracts for one-click demos
 ├── tests/                  # 50 offline tests (fake Gemini, in-memory Qdrant, AppTest)
 └── .streamlit/config.toml  # theme
