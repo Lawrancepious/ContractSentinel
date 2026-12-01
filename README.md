@@ -3,6 +3,7 @@
 <img src="docs/assets/banner.svg" alt="ContractSentinel: AI contract review with cited answers" width="100%">
 
 <p>
+  <a href="https://contractsentinel-1.streamlit.app/"><img alt="Open the live app" src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" height="22"></a>
   <a href="https://github.com/Lawrancepious/ContractSentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Lawrancepious/ContractSentinel/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
   <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-agents-1C3C3C?logo=langchain&logoColor=white">
@@ -15,13 +16,13 @@
 
 **A multi-agent AI copilot that reviews contracts, flags risky clauses and answers questions, citing the exact source text.**
 
-[Demo](#demo) · [Architecture](#architecture) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [Run it](#getting-started) · [Roadmap](#roadmap)
+**[Live app](https://contractsentinel-1.streamlit.app/)** · [Demo](#demo) · [Architecture](#architecture) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [Run it](#getting-started) · [Roadmap](#roadmap)
 
 </div>
 
 Built with LangGraph, Google Gemini and Qdrant, and evaluated on the expert-labelled [CUAD](https://www.atticusprojectai.org/cuad) dataset. Later phases add Kafka events, Airflow batch jobs, OPA policy-as-code and Kubernetes + Terraform deployment, all on free tiers.
 
-> **Status:** Phases 1 and 2 are done: extraction pipeline, risk scoring, hybrid-search RAG copilot, FastAPI and the Streamlit app. Live demo link coming once it's deployed.
+> **Status:** Phases 1 and 2 are done: extraction pipeline, risk scoring, hybrid-search RAG copilot, FastAPI and the Streamlit app. Try it live: **[contractsentinel-1.streamlit.app](https://contractsentinel-1.streamlit.app/)** (pick a sample contract in the sidebar).
 
 ---
 
@@ -257,7 +258,7 @@ Model names are configurable (`CG_MODEL_LITE`, `CG_MODEL_STANDARD`, `CG_EMBED_MO
 
 - [x] **Phase 1:** CUAD ingestion, LangGraph agents (classify, extract, risk), model routing with fallback, grounded citations, FastAPI, F1 evaluation, CI
 - [x] **Phase 2:** Qdrant hybrid search, RAG copilot with verified citations, copilot evaluation, animated Streamlit UI
-- [ ] **Phase 2 deploy:** publish the live app on Streamlit Community Cloud
+- [x] **Phase 2 deploy:** [live on Streamlit Community Cloud](https://contractsentinel-1.streamlit.app/) with MongoDB Atlas
 - [ ] **Phase 3:** Kafka event pipeline, OPA policy checks, human-in-the-loop review
 - [ ] **Phase 4:** Airflow DAG with compensation steps
 - [ ] **Phase 5:** Docker, Kubernetes (kind), Terraform, auto-generated demo GIF
