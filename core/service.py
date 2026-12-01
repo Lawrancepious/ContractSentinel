@@ -111,6 +111,10 @@ def build_service(settings: Settings | None = None) -> ContractService:
     router = LLMRouter(s)
     embedder = GeminiEmbedder(s, cache=router.cache)
     service = ContractService(router, build_store(s), PassageIndex(embedder, settings=s), s)
+    # A fresh index next to existing contracts (e.g. Streamlit Cloud wiped its disk but
+    # MongoDB kept the contracts): rebuild it. Embeddings are cached, so this is cheap.
     if service.index.recreated:
-        service.reindex_all()
+        n = service.reindex_all()
+        if n:
+            log.info("Re-indexed %d stored contracts into a fresh Qdrant collection", n)
     return service

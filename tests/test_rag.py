@@ -163,3 +163,25 @@ def test_reanalysing_same_text_replaces_instead_of_duplicating(make_service):
     b = service.process(SAMPLE_CONTRACT, "msa-copy.txt")
     assert a.contract_id == b.contract_id
     assert len(service.list()) == 1 and service.get(a.contract_id).filename == "msa-copy.txt"
+
+
+def test_fresh_index_is_rebuilt_from_stored_contracts(make_service, settings, monkeypatch):
+    """Simulates Streamlit Cloud: the disk (Qdrant) is wiped but MongoDB kept the contracts."""
+    from qdrant_client import QdrantClient
+
+    import core.service as service_mod
+    from core.vectorstore import PassageIndex
+    from tests.conftest import FakeEmbedder
+
+    old, _ = make_service()
+    r = old.process(SAMPLE_CONTRACT, "msa.txt")
+
+    fresh = PassageIndex(FakeEmbedder(), client=QdrantClient(":memory:"), settings=settings)
+    assert fresh.recreated  # brand-new collection
+    monkeypatch.setattr(service_mod, "build_store", lambda s: old.store)
+    monkeypatch.setattr(service_mod, "PassageIndex", lambda *a, **k: fresh)
+    monkeypatch.setattr(service_mod, "GeminiEmbedder", lambda *a, **k: FakeEmbedder())
+    monkeypatch.setattr(service_mod, "LLMRouter", lambda s: old.router)
+
+    rebuilt = service_mod.build_service(settings)
+    assert rebuilt.index.search("New York", contract_id=r.contract_id)

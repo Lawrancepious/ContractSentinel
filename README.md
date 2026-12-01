@@ -10,7 +10,7 @@
   <img alt="Qdrant" src="https://img.shields.io/badge/Qdrant-hybrid%20search-DC244C">
   <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-50%20passing-34D399">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-51%20passing-34D399">
 </p>
 
 **A multi-agent AI copilot that reviews contracts, flags risky clauses and answers questions, citing the exact source text.**
@@ -203,7 +203,7 @@ CUAD's clause questions become copilot questions. *Positive* questions ask about
 ├── eval/                   # CUAD loader, metrics, extraction + copilot evals
 ├── docs/                   # animated SVG banner + architecture, demo GIF, screenshots
 ├── samples/                # 3 CUAD contracts for one-click demos
-├── tests/                  # 50 offline tests (fake Gemini, in-memory Qdrant, AppTest)
+├── tests/                  # 51 offline tests (fake Gemini, in-memory Qdrant, AppTest)
 └── .streamlit/config.toml  # theme
 ```
 
@@ -217,7 +217,7 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 cp .env.example .env            # then add GEMINI_API_KEY (free at aistudio.google.com)
 
-pytest                          # 50 offline tests, no key needed
+pytest                          # 51 offline tests, no key needed
 streamlit run ui/app.py         # the app: pick a sample contract in the sidebar
 uvicorn api.main:app --reload   # API docs at http://localhost:8000/docs
 python -m eval.run_eval --n 25  # extraction evaluation (downloads CUAD, ~18 MB)

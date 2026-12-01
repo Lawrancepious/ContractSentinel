@@ -56,7 +56,9 @@ class PassageIndex:
         self.embedder = embedder
         self.client = client if client is not None else build_qdrant_client(self.s)
         self.collection = self.s.qdrant_collection
-        # True when an incompatible old collection was replaced; callers re-index.
+        # True when the collection had to be created (first run, a wiped disk such as
+        # Streamlit Cloud after a restart, or an incompatible old schema). Callers then
+        # re-index stored contracts.
         self.recreated = False
         self._ensure_collection()
 
@@ -77,6 +79,7 @@ class PassageIndex:
             self.client.delete_collection(self.collection)
             self.recreated = True
         if not self.client.collection_exists(self.collection):
+            self.recreated = True
             self.client.create_collection(
                 self.collection,
                 vectors_config={
